@@ -1,0 +1,2 @@
+# Recreating GPT2
+Recreating GPT2 from scratch, following the tutorial by Andrej Karpathy ([video](https://www.youtube.com/watch?v=kCc8FmEb1nY&list=PLNshuWJLSV_o1RyhnRpLup7jOwAQcRBVY&index=19) and [github repo](https://github.com/karpathy/ng-video-lecture))
