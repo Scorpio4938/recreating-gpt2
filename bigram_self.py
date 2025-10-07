@@ -166,11 +166,10 @@ m = model.to(device)
 # print(decode(m.generate(idx = torch.zeros((1, 1), dtype=torch.long), max_new_tokens=100)[0].tolist()))
 
 # create a PyTorch optimizer
-optimizer = torch.optim.AdamW(m.parameters(), lr=1e-3)
+optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
 
 # train
-batch_size = 32
-for steps in range(max_iters): # increase number of steps for good results...
+for iter in range(max_iters): # increase number of steps for good results...
 
     if iter % eval_interval == 0:
         losses = estimate_loss()
@@ -180,7 +179,7 @@ for steps in range(max_iters): # increase number of steps for good results...
     xb, yb = get_batch('train')
 
     # evaluate the loss
-    logits, loss = m(xb, yb)
+    logits, loss = model(xb, yb)
     optimizer.zero_grad(set_to_none=True)
     loss.backward()
     optimizer.step()
